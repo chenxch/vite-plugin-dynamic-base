@@ -1,5 +1,13 @@
 ## Changelog
 
+### 1.4.0
+
+2026-05-09
+
+#### Fix
+
+- fix template literal asset path transformation for Vite 8 so asset URLs in template literals are correctly rewritten to use dynamic publicPath.
+
 ### 1.3.0
 
 _2026-02-07_
