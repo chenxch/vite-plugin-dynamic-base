@@ -63,4 +63,18 @@ describe('transform', () => {
     const result = await transformChunk(code, options)
     expect(result).toEqual("const iconUrl = `${window.__dynamic_base__}/assets/icon.svg`")
   })
+
+  test('transformChunk-leading-comment', async () => {
+    const code = `//#region vite/preload-helper.js
+  var scriptRel = "modulepreload";
+  var assetsURL = function(dep) {
+        return "/__dynamic_base__/" + dep;
+  };`
+    const result = await transformChunk(code, options)
+    expect(result).toEqual(`//#region vite/preload-helper.js
+  var scriptRel = "modulepreload";
+  var assetsURL = function(dep) {
+        return window.__dynamic_base__+"/" + dep;
+  };`)
+  })
 })

@@ -64,7 +64,7 @@ export class StringAsBytes {
  */
 export async function parseCode(code: string): Promise<[number, ModuleItem[]]> {
     const module = await parse(code, { target: 'esnext', syntax: 'ecmascript' });
-    return [module.span.start, module.body];
+    return [0, module.body];
 }
 
 /**
